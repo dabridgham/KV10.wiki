@@ -4,4 +4,4 @@ Welcome to the KV10 wiki!
 
 This is a bit of a placeholder for the moment.  Over time, when I'm feeling bored with other things, I may fill it out with more information.
 
-Here are some questions I've come up with during the development.
+Here are some https://github.com/dabridgham/KV10/wiki/Questions[questions] I've come up with during the development.
