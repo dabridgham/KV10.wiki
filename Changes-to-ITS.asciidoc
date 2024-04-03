@@ -24,7 +24,11 @@ I have no idea if ITS has a place in its code where this new instruction could b
 
 I want to look into how ITS keeps track of time.  I think the right way for an OS to keep time is TAI and then do any conversion to UTC (leap seconds) and local time in libraries.  How hard would it be to convert ITS to this model?  Off the top of my head, I suspect one of the more complicated parts of making this kind of change would be with timestamps in the filesystem.
 
+What I'm thinking is having two words, one for seconds and one for fractional seconds.  That's ridiculously more precision that I'd ever be able to implement but 18 bits of fractional seconds isn't enough.  So that double word gets incremented by some amount for each time tick (60 or 100 Hz?).  That increment value is adjusted to keep the time sync'd.
+
 Then implement NTP and put in code to support synchronizing to a GPS (or other) time source so it could even be a stratum 1 NTP server.
+
+What I'm thinking is having two words, one for seconds and one for fractional seconds.  That's ridiculously more precision that I'd ever be able to implement but 18 bits of fractional seconds isn't enough.  So that double word gets incremented by some amount for each time tick (60 or 100 Hz?).  That increment value is adjusted to keep the time sync'd.  In addition, I've thought about having a counter just running off the system clock (50 MHz on the QMTech boards) which could be used for internal timestamps.  I was thinking in particular for network packets on both sending and receiving such that NTP could use that information for calculating network round-trip times more accurately.  Don't know if that's a useful idea or not.
 
 == IPv6
 
